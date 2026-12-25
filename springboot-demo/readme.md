@@ -1,45 +1,28 @@
-# Springboot Native
+# Spring Boot Native
 
-## 构建原生应用
+## 环境要求
 
-打包和测试
+- JDK 25
+- 构建原生镜像需要 GraalVM 25（含 `native-image`）
 
-``` 
-$ mvn clean -Pnative package
-```
-
-打包
-
-``` 
-$ mvn clean -Pnative package -DskipTests
-```
-
-测试
+## JVM 构建与测试
 
 ```
-$ mvn clean test
+mvn clean test
+mvn clean package
+java -jar target/springboot-demo-1.0.0-SNAPSHOT-exec.jar
 ```
 
-运行
+## 构建原生镜像
 
 ```
-$ ./target/springboot-demo
+mvn clean -Pnative package
+./target/springboot-demo
 ```
 
-## 构建docker镜像
+## 构建 Docker 镜像
 
 ```
-mvn clean -U -DskipTests spring-boot:build-image
-
-[INFO]     [creator]       BellSoft Liberica NIK 17.0.5: Contributing to layer
-[INFO]     [creator]         Downloading from https://download.bell-sw.com/vm/22.3.0/bellsoft-liberica-vm-core-openjdk17.0.5+8-22.3.0+2-linux-amd64.tar.gz
-
-到这一步很慢
+mvn clean -DskipTests spring-boot:build-image
+docker run --rm -p 8080:8080 springboot-demo:1.0.0-SNAPSHOT
 ```
-
-运行
-
-```
-docker run --rm -p 8080:8080 springboot-demo:1.0.0
-```
-
