@@ -2,7 +2,7 @@
 
 需要 JDK 25，构建原生镜像需要 GraalVM 25（含 `native-image`）。
 
-## Maven 构建
+## 构建
 
 ```
 mvn clean package
@@ -11,11 +11,3 @@ mvn clean package -Pnative
 ./target/hello-native
 ```
 
-## 直接编译
-
-```
-cd src
-javac HelloWorld.java
-native-image HelloWorld
-./helloworld
-```
